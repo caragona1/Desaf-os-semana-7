@@ -1,0 +1,107 @@
+using System;
+
+class Program { static void Main() { char[,] t = new char[3, 3]; char
+jugador = ‘X’;
+
+        // Inicializar tablero
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                t[i, j] = ' ';
+
+        for (int turno = 0; turno < 9; turno++)
+        {
+            Console.Clear();
+
+            // Mostrar tablero con coordenadas
+            Console.WriteLine("   0   1   2");
+            for (int i = 0; i < 3; i++)
+            {
+                Console.Write($"{i} ");
+                Console.WriteLine($" {t[i, 0]} | {t[i, 1]} | {t[i, 2]} ");
+                if (i < 2) Console.WriteLine("  ---+---+---");
+            }
+
+            Console.WriteLine($"
+
+Turno: {jugador}“);
+
+            int f, c;
+
+            // Validar fila
+            while (true)
+            {
+                Console.Write("Fila (0-2): ");
+                if (int.TryParse(Console.ReadLine(), out f) && f >= 0 && f <= 2)
+                    break;
+
+                Console.WriteLine("Entrada inválida. Intenta de nuevo.");
+            }
+
+            // Validar columna
+            while (true)
+            {
+                Console.Write("Columna (0-2): ");
+                if (int.TryParse(Console.ReadLine(), out c) && c >= 0 && c <= 2)
+                    break;
+
+                Console.WriteLine("Entrada inválida. Intenta de nuevo.");
+            }
+
+            // Verificar si está ocupado
+            if (t[f, c] == ' ')
+                t[f, c] = jugador;
+            else
+            {
+                Console.WriteLine("Ocupado...");
+                Console.ReadKey();
+                turno--;
+                continue;
+            }
+
+            // Verificar ganador
+            if (Gano(t, jugador))
+            {
+                Console.Clear();
+
+                Console.WriteLine("   0   1   2");
+                for (int i = 0; i < 3; i++)
+                {
+                    Console.Write($"{i} ");
+                    Console.WriteLine($" {t[i, 0]} | {t[i, 1]} | {t[i, 2]} ");
+                    if (i < 2) Console.WriteLine("  ---+---+---");
+                }
+
+                Console.WriteLine($"
+
+Ganó: {jugador}“); return; }
+
+            // Cambiar jugador
+            jugador = (jugador == 'X') ? 'O' : 'X';
+        }
+
+        Console.Clear();
+        Console.WriteLine("Empate");
+    }
+
+    static bool Gano(char[,] t, char j)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            // Filas
+            if (t[i, 0] == j && t[i, 1] == j && t[i, 2] == j)
+                return true;
+
+            // Columnas
+            if (t[0, i] == j && t[1, i] == j && t[2, i] == j)
+                return true;
+        }
+
+        // Diagonales
+        if ((t[0, 0] == j && t[1, 1] == j && t[2, 2] == j) ||
+            (t[0, 2] == j && t[1, 1] == j && t[2, 0] == j))
+            return true;
+
+        return false;
+    }
+
+}

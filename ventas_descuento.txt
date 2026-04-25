@@ -1,0 +1,26 @@
+using System; using System.Linq;
+
+class Program { static void Main() { double[][] datos = { new double[] {
+50, 20, 10, 5, 10 }, new double[] { 200, 300, 100, 50, 150 }, new
+double[] { 500, 400, 200, 100, 50 }, new double[] { 80, 10, 5, 2, 1 },
+new double[] { 1200, 300, 200, 100, 50 } };
+
+        int cliente = 1;
+
+        foreach (var compras in datos)
+        {
+            double total = compras.Sum();
+            double descuento = total > 1000 ? 0.2 : total >= 100 ? 0.1 : 0;
+            double final = total * (1 - descuento);
+
+            Console.WriteLine($"Cliente {cliente}");
+            Console.WriteLine($"Total: {total:F2}");
+            Console.WriteLine($"Descuento: {descuento * 100}%");
+            Console.WriteLine($"Total a pagar: {final:F2}");
+            Console.WriteLine("---------------------------");
+
+            cliente++;
+        }
+    }
+
+}
